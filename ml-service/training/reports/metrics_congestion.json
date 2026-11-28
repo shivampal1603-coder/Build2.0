@@ -1,0 +1,14 @@
+{
+  "XGBoost": {
+    "MAE": 2.28,
+    "RMSE": 3.02
+  },
+  "Same as now": {
+    "MAE": 3.24,
+    "RMSE": 4.32
+  },
+  "Usual for that time": {
+    "MAE": 2.42,
+    "RMSE": 3.29
+  }
+}
