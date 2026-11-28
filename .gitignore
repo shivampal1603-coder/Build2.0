@@ -1,0 +1,22 @@
+# Python environment and caches
+.venv/
+venv/
+.venv-1/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and generated output (too large for GitHub)
+data/
+runs/
+*.csv
+*.zip
+
+# Model weights (share them through Drive or a GitHub Release instead)
+*.pt
+*.onnx
+
+# Node and secrets
+node_modules/
+.env
+*.log
