@@ -17,7 +17,7 @@ SOURCE = "data/raw/archive3.0/Traffic Dataset/images/test/Video11.mp4"
 LOW, HIGH = 16, 22           # vehicles in view: below LOW = light, above HIGH = heavy
 ACC_EVERY = 3                # run the accident model every 3rd frame
 ACC_CONF = 0.5
-VEH_CONF = 0.25              # raise it if you see ghost boxes, lower it to find more vehicles
+VEH_CONF = 0.30              # raise it if you see ghost boxes, lower it to find more vehicles
 MAX_W = 1280                 # frames wider than this are shrunk (keeps small vehicles visible)
 
 # Forecast settings
@@ -88,8 +88,8 @@ try:
         frame_i += 1
         now = frame_i / fps if is_file else time.time() - t_start
 
-        r = veh.track(frame, persist=True, conf=VEH_CONF, imgsz=960, iou=0.8,
-                      tracker="bytetrack.yaml", verbose=False, device=DEVICE)[0]
+        r = veh.track(frame, persist=True, conf=VEH_CONF, imgsz=1280, iou=0.65,
+                      tracker="ml-service/bytetrack_custom.yaml", verbose=False, device=DEVICE)[0]
         in_view = len(r.boxes)
         cls_ids = r.boxes.cls.int().tolist() if in_view else []
         cnt = Counter(CLASS_NAMES[i] for i in cls_ids)
@@ -141,9 +141,6 @@ try:
         f_txt = "collecting..." if forecast is None else f"{forecast:.0f} vehicles ({fc_level})"
         types_txt = "  ".join(f"{c}:{cnt[c]}" for c in CLASS_NAMES if cnt[c])
         font = cv2.FONT_HERSHEY_SIMPLEX
-        panel = img.copy()
-        cv2.rectangle(panel, (0, 0), (840, 215), (0, 0, 0), -1)
-        img = cv2.addWeighted(panel, 0.6, img, 0.4, 0)
         cv2.putText(img, f"In view: {in_view}   Total seen: {len(seen_ids)}",
                     (10, 28), font, 0.7, (255, 255, 255), 2)
         avg_txt = "" if now_level == "-" else f" (avg {now_avg:.0f})"
@@ -153,12 +150,7 @@ try:
         cv2.putText(img, types_txt, (10, 116), font, 0.6, (0, 255, 0), 2)
         y_text = 146
         if event_info is not None:
-            if event_info[1] == 0:
-                when = "now"
-            elif event_info[1] <= 30:
-                when = f"in {event_info[1]} min, expect heavier traffic"
-            else:
-                when = f"in {event_info[1]} min"
+            when = "now" if event_info[1] == 0 else f"in {event_info[1]} min"
             cv2.putText(img, f"Event: {event_info[0]} {when}", (10, y_text), font, 0.7, (255, 200, 0), 2)
             y_text += 30
         if alert_msg:
