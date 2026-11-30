@@ -13,7 +13,7 @@ DEVICE = 0 if torch.cuda.is_available() else "cpu"
 
 # 0 = laptop webcam | "http://<phone-ip>:8080/video" (IP Webcam app)
 # or "rtsp://..." (CCTV) or "video.mp4" (a video file)
-SOURCE = "data/raw/archive3.0/Traffic Dataset/images/test/Video11.mp4"
+SOURCE = 0
 LOW, HIGH = 16, 22           # vehicles in view: below LOW = light, above HIGH = heavy
 ACC_EVERY = 3                # run the accident model every 3rd frame
 ACC_CONF = 0.5
