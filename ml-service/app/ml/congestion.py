@@ -53,14 +53,17 @@ class CongestionForecaster:
             except Exception:
                 continue
             title = e.get("title", "Event")
-            if s <= m <= end:
+            active = (s <= m <= end) if s <= end else (m >= s or m <= end)
+            if active:
                 ev_now, ev_next, info = 1, 1, (title, 0)
-            elif m < s <= m + 30:
+                continue
+            delta = (s - m) % 1440
+            if 0 < delta <= 30:
                 ev_next = 1
-                if info is None or info[1] > s - m:
-                    info = (title, s - m)
-            elif m < s <= m + 120 and info is None:
-                info = (title, s - m)
+                if info is None or info[1] > delta:
+                    info = (title, delta)
+            elif 0 < delta <= 120 and info is None:
+                info = (title, delta)
         return ev_now, ev_next, info
 
     def forecast(self, t, rain=0.0, accident=0):

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrafficSense AI</title>
+<style>
+  :root { --bg:#0f1720; --card:#17212c; --line:#2a3846; --text:#e8eef4; --muted:#8fa1b3;
+          --low:#2ecc71; --medium:#f5a623; --high:#ff5a5f; --accent:#4aa3ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Segoe UI, Arial, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:12px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:20px; margin:0; }
+  .pill { padding:3px 10px; border-radius:12px; font-size:12px; background:var(--card); border:1px solid var(--line); }
+  .spacer { flex:1; }
+  nav button { background:var(--card); color:var(--text); border:1px solid var(--line); padding:8px 16px;
+               cursor:pointer; font-size:14px; }
+  nav button.active { background:var(--accent); border-color:var(--accent); color:#06121f; font-weight:600; }
+  main { padding:16px 20px; }
+  .grid { display:grid; grid-template-columns: 2fr 1fr; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; margin-bottom:16px; }
+  .card h2 { margin:0 0 10px; font-size:15px; color:var(--muted); font-weight:600; }
+  .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:16px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .kpi .label { font-size:12px; color:var(--muted); }
+  .kpi .value { font-size:28px; font-weight:700; margin-top:4px; }
+  .kpi .sub { font-size:12px; color:var(--muted); }
+  .LOW { color:var(--low); } .MEDIUM { color:var(--medium); } .HIGH { color:var(--high); }
+  img#video { width:100%; border-radius:6px; background:#000; display:block; }
+  canvas { width:100%; height:220px; display:block; }
+  label { font-size:12px; color:var(--muted); display:block; margin:8px 0 3px; }
+  input, select { width:100%; padding:7px; background:#0f1720; color:var(--text); border:1px solid var(--line); border-radius:5px; }
+  .row { display:flex; gap:8px; }
+  button.act { margin-top:10px; padding:8px 12px; background:var(--accent); color:#06121f; border:0; border-radius:5px;
+               cursor:pointer; font-weight:600; }
+  button.alt { background:#2a3846; color:var(--text); }
+  button.del { background:transparent; border:1px solid var(--line); color:var(--muted); cursor:pointer; border-radius:4px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { padding:8px 0; border-bottom:1px solid var(--line); font-size:13px; display:flex; justify-content:space-between; gap:8px; }
+  li:last-child { border-bottom:0; }
+  .tag { font-size:11px; padding:1px 7px; border-radius:10px; margin-right:6px; background:#2a3846; }
+  .tag.accident { background:#7a1f24; } .tag.forecast { background:#7a5a10; } .tag.event { background:#1d4f7a; }
+  .muted { color:var(--muted); font-size:12px; }
+  #error { display:none; background:#7a1f24; padding:10px 14px; border-radius:6px; margin-bottom:14px; }
+  .big { text-align:center; padding:30px 10px; }
+  .big .level { font-size:56px; font-weight:800; }
+  .banner { background:#3a2a0c; border:1px solid var(--medium); border-radius:6px; padding:12px; margin:12px 0; display:none; }
+  .banner.accident { background:#3a1214; border-color:var(--high); }
+  .hidden { display:none; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>TrafficSense AI</h1>
+  <span class="pill" id="statusPill">starting</span>
+  <span class="pill" id="deviceName"></span>
+  <span class="spacer"></span>
+  <span class="pill">Demo clock <b id="clock">--:--</b></span>
+  <nav>
+    <button id="tabPolice" class="active" onclick="showTab('police')">Police dashboard</button>
+    <button id="tabCommuter" onclick="showTab('commuter')">Commuter view</button>
+  </nav>
+</header>
+
+<main>
+  <div id="error"></div>
+
+  <!-- ================= POLICE DASHBOARD ================= -->
+  <div id="police">
+    <div class="kpis">
+      <div class="kpi"><div class="label">Vehicles in view</div><div class="value" id="kView">-</div>
+        <div class="sub" id="kClasses"></div></div>
+      <div class="kpi"><div class="label">Traffic now</div><div class="value" id="kNow">-</div>
+        <div class="sub" id="kNowAvg"></div></div>
+      <div class="kpi"><div class="label">Forecast in 30 min</div><div class="value" id="kFc">-</div>
+        <div class="sub" id="kFcVeh"></div></div>
+      <div class="kpi"><div class="label">Accident detection</div><div class="value" id="kAcc">OK</div>
+        <div class="sub">needs 2 s of agreement</div></div>
+    </div>
+    <div class="grid">
+      <div>
+        <div class="card"><h2>Live camera (vehicles detected and tracked)</h2>
+          <img id="video" src="/video" alt="live camera"></div>
+        <div class="card"><h2>Vehicles in view: observed and 30-minute forecast (demo clock)</h2>
+          <canvas id="chart" width="900" height="220"></canvas></div>
+      </div>
+      <div>
+        <div class="card"><h2>Control room: register an event</h2>
+          <label>Title</label><input id="evTitle" value="Political rally" maxlength="60">
+          <div class="row">
+            <div style="flex:1"><label>Start (HH:MM)</label><input id="evStart" value="17:20"></div>
+            <div style="flex:1"><label>End (HH:MM)</label><input id="evEnd" value="19:00"></div>
+          </div>
+          <div class="row">
+            <button class="act" onclick="addEvent()">Add event</button>
+            <button class="act alt" onclick="quickEvent()">Event in 10 min</button>
+          </div>
+          <div class="muted" style="margin-top:8px">Times use the demo clock above.</div>
+          <ul id="eventList" style="margin-top:10px"></ul>
+        </div>
+        <div class="card"><h2>Weather and incidents</h2>
+          <label>Rain (stands in for a weather forecast service)</label>
+          <select id="rain" onchange="setRain()">
+            <option value="0">Dry</option><option value="2">Light rain (2 mm/h)</option>
+            <option value="6">Heavy rain (6 mm/h)</option></select>
+          <label>Report an accident (control room)</label>
+          <input id="incLoc" placeholder="Location, e.g. Sector 62 flyover">
+          <button class="act" onclick="reportIncident()">Send alert to all users</button>
+        </div>
+        <div class="card"><h2>Alert log</h2><ul id="alertList"></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= COMMUTER VIEW ================= -->
+  <div id="commuter" class="hidden">
+    <div class="grid">
+      <div>
+        <div class="card big">
+          <div class="muted">Traffic on your route now</div>
+          <div class="level" id="cNow">-</div>
+          <div class="muted" style="margin-top:14px">Expected in 30 minutes</div>
+          <div class="level" id="cFc" style="font-size:36px">-</div>
+          <div id="cAdvice" style="margin-top:14px; font-size:15px"></div>
+        </div>
+        <div class="banner" id="cBanner"></div>
+      </div>
+      <div>
+        <div class="card"><h2>Notifications</h2><ul id="cAlerts"></ul></div>
+        <div class="card muted">Route suggestions (best alternative path) are planned. Right now this view shows
+          traffic, the forecast and alerts sent by the control room and the camera system.</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = { LOW: "LOW", MEDIUM: "MEDIUM", HIGH: "HIGH" };
+let demoTime = "00:00";
+
+function showTab(name) {
+  $("police").classList.toggle("hidden", name !== "police");
+  $("commuter").classList.toggle("hidden", name !== "commuter");
+  $("tabPolice").classList.toggle("active", name === "police");
+  $("tabCommuter").classList.toggle("active", name === "commuter");
+}
+function setLevel(el, level, text) {
+  el.className = el.className.replace(/\b(LOW|MEDIUM|HIGH)\b/g, "").trim();
+  if (COLORS[level]) el.classList.add(level);
+  el.textContent = text !== undefined ? text : level;
+}
+async function api(path, method, body) {
+  const opt = { method: method || "GET", headers: {} };
+  if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  if (!r.ok) { alert("Request failed: " + (await r.text())); throw new Error("request failed"); }
+  return r.json();
+}
+
+async function refreshStatus() {
+  let s;
+  try { s = await api("/api/status"); } catch (e) { return; }
+  demoTime = s.demo_time;
+  $("clock").textContent = s.demo_time;
+  $("statusPill").textContent = s.status + (s.fps ? " - " + s.fps + " fps" : "");
+  $("deviceName").textContent = s.device;
+  const err = $("error");
+  err.style.display = s.error ? "block" : "none";
+  if (s.error) err.textContent = s.error;
+
+  $("kView").textContent = s.in_view;
+  $("kClasses").textContent = Object.entries(s.classes).map(([k, v]) => k + " " + v).join("  ");
+  setLevel($("kNow"), s.now_level);
+  $("kNowAvg").textContent = s.now_level === "-" ? "" : "average " + s.now_avg;
+  setLevel($("kFc"), s.forecast_level, s.forecast === null ? "..." : s.forecast_level);
+  $("kFcVeh").textContent = s.forecast === null ? "collecting readings" : "about " + Math.round(s.forecast) + " vehicles in view";
+  const acc = $("kAcc");
+  acc.textContent = s.accident_warning ? "WARNING" : "OK";
+  acc.style.color = s.accident_warning ? "var(--high)" : "var(--low)";
+  $("rain").value = String(s.rain_mm === 0 ? 0 : (s.rain_mm <= 2 ? 2 : 6));
+
+  setLevel($("cNow"), s.now_level);
+  setLevel($("cFc"), s.forecast_level, s.forecast === null ? "..." : s.forecast_level);
+  const adv = { LOW: "Roads are clear. No delays expected.",
+                MEDIUM: "Moderate traffic. Allow some extra time.",
+                HIGH: "Heavy traffic expected. Consider leaving earlier or avoiding this corridor." };
+  $("cAdvice").textContent = adv[s.forecast_level] || "Collecting data...";
+  const b = $("cBanner");
+  const msg = s.accident_warning ? "Possible accident ahead. Expect delays."
+            : (s.event && s.event.minutes <= 30 ? s.event.title + (s.event.minutes === 0 ? " in progress" : " in " + s.event.minutes + " min") + ". Expect heavier traffic."
+            : s.message);
+  b.style.display = msg ? "block" : "none";
+  b.className = "banner" + (s.accident_warning ? " accident" : "");
+  b.textContent = msg;
+}
+
+function fillAlerts(list, alerts, max) {
+  list.textContent = "";
+  alerts.slice(0, max).forEach(a => {
+    const li = document.createElement("li");
+    const left = document.createElement("span");
+    const tag = document.createElement("span"); tag.className = "tag " + a.kind; tag.textContent = a.kind;
+    left.appendChild(tag); left.appendChild(document.createTextNode(a.message));
+    const right = document.createElement("span"); right.className = "muted"; right.textContent = a.demo_time;
+    li.appendChild(left); li.appendChild(right); list.appendChild(li);
+  });
+  if (!alerts.length) { const li = document.createElement("li"); li.textContent = "No alerts yet"; list.appendChild(li); }
+}
+async function refreshAlerts() {
+  try { const a = await api("/api/alerts"); fillAlerts($("alertList"), a, 8); fillAlerts($("cAlerts"), a, 6); } catch (e) {}
+}
+async function refreshEvents() {
+  let ev; try { ev = await api("/api/events"); } catch (e) { return; }
+  const ul = $("eventList"); ul.textContent = "";
+  ev.forEach(e => {
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.textContent = e.title + "  " + e.start + " - " + e.end;
+    const d = document.createElement("button"); d.className = "del"; d.textContent = "remove";
+    d.onclick = async () => { await api("/api/events/" + e.id, "DELETE"); refreshEvents(); refreshAlerts(); };
+    li.appendChild(t); li.appendChild(d); ul.appendChild(li);
+  });
+  if (!ev.length) { const li = document.createElement("li"); li.textContent = "No events registered"; ul.appendChild(li); }
+}
+async function addEvent() {
+  await api("/api/events", "POST", { title: $("evTitle").value.trim() || "Event", start: $("evStart").value.trim(), end: $("evEnd").value.trim() });
+  refreshEvents(); refreshAlerts();
+}
+function hhmm(min) { min = ((min % 1440) + 1440) % 1440; return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0"); }
+async function quickEvent() {
+  const [h, m] = demoTime.split(":").map(Number);
+  const start = h * 60 + m + 10;
+  await api("/api/events", "POST", { title: $("evTitle").value.trim() || "Event", start: hhmm(start), end: hhmm(Math.min(start + 90, 1439)) });
+  refreshEvents(); refreshAlerts();
+}
+async function setRain() { await api("/api/rain", "POST", { mm: parseFloat($("rain").value) }); }
+async function reportIncident() {
+  const loc = $("incLoc").value.trim(); if (!loc) { alert("Enter a location"); return; }
+  await api("/api/incident", "POST", { location: loc }); $("incLoc").value = ""; refreshAlerts();
+}
+
+function drawChart(h) {
+  const c = $("chart"), g = c.getContext("2d"), W = c.width, H = c.height, L = 40, B = 24, T = 10, R = 10;
+  g.clearRect(0, 0, W, H);
+  const vals = h.flatMap(p => [p.avg, p.forecast]).filter(v => v !== null);
+  if (!vals.length) { g.fillStyle = "#8fa1b3"; g.fillText("Waiting for readings...", L, H / 2); return; }
+  const maxV = Math.max(10, Math.ceil(Math.max(...vals) * 1.15));
+  const x = i => L + (W - L - R) * (h.length === 1 ? 0 : i / (h.length - 1));
+  const y = v => T + (H - T - B) * (1 - v / maxV);
+  g.strokeStyle = "#2a3846"; g.fillStyle = "#8fa1b3"; g.font = "12px Segoe UI, Arial"; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++) { const v = maxV * k / 4, yy = y(v); g.beginPath(); g.moveTo(L, yy); g.lineTo(W - R, yy); g.stroke(); g.fillText(Math.round(v), 6, yy + 4); }
+  const step = Math.max(1, Math.floor(h.length / 8));
+  h.forEach((p, i) => { if (i % step === 0) g.fillText(p.t, x(i) - 14, H - 6); });
+  function line(key, color) {
+    g.strokeStyle = color; g.lineWidth = 2; g.beginPath(); let started = false;
+    h.forEach((p, i) => { if (p[key] === null) return; const xx = x(i), yy = y(p[key]); if (!started) { g.moveTo(xx, yy); started = true; } else g.lineTo(xx, yy); });
+    g.stroke();
+  }
+  line("avg", "#4aa3ff"); line("forecast", "#f5a623");
+  g.fillStyle = "#4aa3ff"; g.fillText("observed", W - 170, 16); g.fillStyle = "#f5a623"; g.fillText("30-min forecast", W - 100, 16);
+}
+async function refreshHistory() { try { drawChart(await api("/api/history")); } catch (e) {} }
+
+refreshStatus(); refreshAlerts(); refreshEvents(); refreshHistory();
+setInterval(refreshStatus, 1000);
+setInterval(refreshAlerts, 2000);
+setInterval(refreshHistory, 2000);
+setInterval(refreshEvents, 5000);
+</script>
+</body>
+</html>

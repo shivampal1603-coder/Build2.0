@@ -1,0 +1,758 @@
+{
+  "frontend/package.json": {
+    "mtime": 1796144572.4171336,
+    "seen": 1796144690.623991,
+    "ast_hash": "3176265d4f2272631c735c58d2edad35",
+    "semantic_hash": ""
+  },
+  "frontend/src/App.jsx": {
+    "mtime": 1796133249.8465083,
+    "seen": 1796133683.1674736,
+    "ast_hash": "d62e1033c976bd20df1e58456c1d4b5c",
+    "semantic_hash": ""
+  },
+  "frontend/src/api/client.js": {
+    "mtime": 1795068156.4317327,
+    "seen": 1796107511.981169,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/api/socket.js": {
+    "mtime": 1795068156.4317327,
+    "seen": 1796107511.9811702,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/AlertToast.jsx": {
+    "mtime": 1796133192.8324032,
+    "seen": 1796133683.1678836,
+    "ast_hash": "c01ef1c5ebb65ecc3291ccf39ddc9a4c",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/EventForm.jsx": {
+    "mtime": 1795068156.4292839,
+    "seen": 1796107511.981173,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Heatmap.jsx": {
+    "mtime": 1795068156.4302876,
+    "seen": 1796107511.981174,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/Map.jsx": {
+    "mtime": 1795068156.4258175,
+    "seen": 1796107511.9811747,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/RoutePanel.jsx": {
+    "mtime": 1795068156.4278164,
+    "seen": 1796107511.981176,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/index.css": {
+    "mtime": 1796144573.4843225,
+    "seen": 1796144690.6262882,
+    "ast_hash": "4198c36c5196c0e6a100dd2d41085af0",
+    "semantic_hash": ""
+  },
+  "frontend/src/main.jsx": {
+    "mtime": 1796133128.1985254,
+    "seen": 1796133683.168377,
+    "ast_hash": "44ca67ae1faa247f0b2c2885e5960acd",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/Commuter.jsx": {
+    "mtime": 1795068156.4302876,
+    "seen": 1796107511.9811785,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/src/pages/PoliceDashboard.jsx": {
+    "mtime": 1795068156.4302876,
+    "seen": 1796107511.9811795,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "frontend/vite.config.js": {
+    "mtime": 1796133094.2309184,
+    "seen": 1796133683.168592,
+    "ast_hash": "466216aec419a4800ea5c80143e782a9",
+    "semantic_hash": ""
+  },
+  "gateway/package.json": {
+    "mtime": 1796101346.5537858,
+    "seen": 1796107511.9811814,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/db/index.js": {
+    "mtime": 1795068156.4199843,
+    "seen": 1796107511.981182,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/routes/alerts.js": {
+    "mtime": 1795068156.3973713,
+    "seen": 1796107511.981183,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/routes/events.js": {
+    "mtime": 1795068156.3823724,
+    "seen": 1796107511.9811838,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/routes/route.js": {
+    "mtime": 1795068156.3813653,
+    "seen": 1796107511.9811845,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/server.js": {
+    "mtime": 1796104462.5715427,
+    "seen": 1796107511.9811852,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/services/alertService.js": {
+    "mtime": 1795068156.414375,
+    "seen": 1796107511.9811866,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/services/mlClient.js": {
+    "mtime": 1795068156.414375,
+    "seen": 1796107511.9811876,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "gateway/src/sockets/alerts.js": {
+    "mtime": 1795068156.4167957,
+    "seen": 1796107511.981189,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/config.py": {
+    "mtime": 1796100971.6949255,
+    "seen": 1796107511.98119,
+    "ast_hash": "3ed2516bcb1e3bfaa8cef9aae10390e3",
+    "semantic_hash": ""
+  },
+  "ml-service/app/main.py": {
+    "mtime": 1796132323.1515024,
+    "seen": 1796132365.7408679,
+    "ast_hash": "2d7dfe201c2f6e23d5cbd20540c13f1e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/congestion.py": {
+    "mtime": 1796132338.6743512,
+    "seen": 1796132365.7408729,
+    "ast_hash": "f8e74ac05ed37277456c2e7e4d5cc7f8",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/features.py": {
+    "mtime": 1795068156.3624465,
+    "seen": 1796107511.9811924,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/incident/detect.py": {
+    "mtime": 1795068156.3654468,
+    "seen": 1796107511.9811933,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/incident/rules.py": {
+    "mtime": 1795068156.3674471,
+    "seen": 1796107511.981194,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/incident/track.py": {
+    "mtime": 1795068156.366447,
+    "seen": 1796107511.981195,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/ml/risk.py": {
+    "mtime": 1795068156.3644466,
+    "seen": 1796107511.9811957,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/pipeline.py": {
+    "mtime": 1796132317.5705588,
+    "seen": 1796132365.7424762,
+    "ast_hash": "97b50aa6b25ff6042b5b6e0d03505dff",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routers/incident.py": {
+    "mtime": 1795068156.3604438,
+    "seen": 1796107511.9811976,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routers/predict.py": {
+    "mtime": 1795068156.3594413,
+    "seen": 1796107511.9811985,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routers/route.py": {
+    "mtime": 1795068156.358441,
+    "seen": 1796107511.9811993,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routers/weights.py": {
+    "mtime": 1795068156.3614466,
+    "seen": 1796107511.9812,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routing/graph.py": {
+    "mtime": 1795068156.369447,
+    "seen": 1796107511.981201,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/app/routing/weights.py": {
+    "mtime": 1795068156.369447,
+    "seen": 1796107511.9812016,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/bytetrack_custom.yaml": {
+    "mtime": 1795931686.967786,
+    "seen": 1796107511.9812024,
+    "ast_hash": "4a48c56b46e71ee253b2d8438546d0ec",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/args.yaml": {
+    "mtime": 1795932314.5852468,
+    "seen": 1796107511.9812033,
+    "ast_hash": "627ba40d9ce03e12ba4d52a67963a08e",
+    "semantic_hash": ""
+  },
+  "ml-service/models/congestion_xgb.json": {
+    "mtime": 1795862679.8054676,
+    "seen": 1796107511.981204,
+    "ast_hash": "35911bfb6617f44258d57e77fe0ca833",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/args.yaml": {
+    "mtime": 1795838539.4246843,
+    "seen": 1796107511.9812047,
+    "ast_hash": "f965ad5cf190b2d2c038389325de3f79",
+    "semantic_hash": ""
+  },
+  "ml-service/tests/test_features.py": {
+    "mtime": 1795068156.3799515,
+    "seen": 1796107511.9812055,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/tests/test_routing.py": {
+    "mtime": 1795068156.3789523,
+    "seen": 1796107511.9812071,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/add_hard_negative.py": {
+    "mtime": 1795667461.1530578,
+    "seen": 1796107511.9812078,
+    "ast_hash": "887d849cf364f468e840623608b6ad51",
+    "semantic_hash": ""
+  },
+  "ml-service/training/check_dataset.py": {
+    "mtime": 1795235987.4686687,
+    "seen": 1796107511.9812086,
+    "ast_hash": "e917cb5a950faed66fa6efdacd6a327d",
+    "semantic_hash": ""
+  },
+  "ml-service/training/clean_dataset.py": {
+    "mtime": 1795499911.6209075,
+    "seen": 1796107511.9812093,
+    "ast_hash": "c6dd07ee3e6b5d8b2859168c0be40cba",
+    "semantic_hash": ""
+  },
+  "ml-service/training/configs/congestion.yaml": {
+    "mtime": 1795068156.3759491,
+    "seen": 1796107511.98121,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/configs/risk.yaml": {
+    "mtime": 1795068156.3769536,
+    "seen": 1796107511.9812107,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/evaluate.py": {
+    "mtime": 1795945433.8348303,
+    "seen": 1796107511.9812117,
+    "ast_hash": "3c1a5a005393a0c23b7a790b64b5becc",
+    "semantic_hash": ""
+  },
+  "ml-service/training/fix_paths.py": {
+    "mtime": 1795843400.8029008,
+    "seen": 1796107511.9812124,
+    "ast_hash": "0962dd1ab2d8319fbd6881e7afefa9a0",
+    "semantic_hash": ""
+  },
+  "ml-service/training/fix_yaml.py": {
+    "mtime": 1795234418.7920918,
+    "seen": 1796107511.9812133,
+    "ast_hash": "61c5773b749e941584730ac2e8409ddc",
+    "semantic_hash": ""
+  },
+  "ml-service/training/generate_synthetic_traffic.py": {
+    "mtime": 1795862568.7236612,
+    "seen": 1796107511.9812143,
+    "ast_hash": "e094f6d7e184322959f0d76017a88065",
+    "semantic_hash": ""
+  },
+  "ml-service/training/inspect_data.py": {
+    "mtime": 1795154904.752177,
+    "seen": 1796107511.981215,
+    "ast_hash": "80439472a12055b36e06c3dcdf93d5d0",
+    "semantic_hash": ""
+  },
+  "ml-service/training/inspect_more.py": {
+    "mtime": 1795233239.0069659,
+    "seen": 1796107511.981216,
+    "ast_hash": "53a7879762ea7787ac7539613cf867fc",
+    "semantic_hash": ""
+  },
+  "ml-service/training/inspect_yaml.py": {
+    "mtime": 1795234142.954867,
+    "seen": 1796107511.9812167,
+    "ast_hash": "889e9627cfa36ad1f456a9f2ccd4fb94",
+    "semantic_hash": ""
+  },
+  "ml-service/training/live_traffic.py": {
+    "mtime": 1796134707.5379016,
+    "seen": 1796144690.6319737,
+    "ast_hash": "5ab7f691a72f4b4983414b21ec7a8403",
+    "semantic_hash": ""
+  },
+  "ml-service/training/merge_vehicle_classes.py": {
+    "mtime": 1795837955.6987035,
+    "seen": 1796107511.9812183,
+    "ast_hash": "294febc1ad0e03aecafb55ba8ecf010a",
+    "semantic_hash": ""
+  },
+  "ml-service/training/patch2_live_traffic.py": {
+    "mtime": 1795930052.505967,
+    "seen": 1796107511.9812193,
+    "ast_hash": "157d2ef7ea7b38512806ea710d88f013",
+    "semantic_hash": ""
+  },
+  "ml-service/training/patch_live_traffic.py": {
+    "mtime": 1795929762.1605773,
+    "seen": 1796107511.98122,
+    "ast_hash": "9cd08ca3696b0171d3cfc2c29254ad1d",
+    "semantic_hash": ""
+  },
+  "ml-service/training/preview_labels.py": {
+    "mtime": 1795509853.8524065,
+    "seen": 1796107511.981221,
+    "ast_hash": "c99973c844df0f8332442f62adee4b4e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/reports/metrics.json": {
+    "mtime": 1795068156.3779526,
+    "seen": 1796107511.981222,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/reports/metrics_congestion.json": {
+    "mtime": 1795862679.806466,
+    "seen": 1796107511.9812226,
+    "ast_hash": "717709bd799031cffc849006f012cb15",
+    "semantic_hash": ""
+  },
+  "ml-service/training/review_flags.py": {
+    "mtime": 1795667021.4518292,
+    "seen": 1796107511.9812233,
+    "ast_hash": "e2c256dd6d7ee81fb93ed4881f58c07d",
+    "semantic_hash": ""
+  },
+  "ml-service/training/scenario_demo.py": {
+    "mtime": 1795929653.0076041,
+    "seen": 1796107511.9812243,
+    "ast_hash": "51e977dd564b9b5259b114ec766e73f6",
+    "semantic_hash": ""
+  },
+  "ml-service/training/test_video.py": {
+    "mtime": 1795666597.5684915,
+    "seen": 1796107511.9812253,
+    "ast_hash": "69e4be010ca73f91310d4b5828a50b4d",
+    "semantic_hash": ""
+  },
+  "ml-service/training/train_congestion.py": {
+    "mtime": 1795862644.7678614,
+    "seen": 1796107511.981226,
+    "ast_hash": "2daf4c3e40aa471a1913f746b916651e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/train_risk.py": {
+    "mtime": 1795068156.3724465,
+    "seen": 1796107511.981227,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/train_vehicle.py": {
+    "mtime": 1795838213.945292,
+    "seen": 1796107511.9812279,
+    "ast_hash": "29bbb9aa4bc39ed9ebbd42b3ad663b8e",
+    "semantic_hash": ""
+  },
+  "ml-service/training/train_yolo.py": {
+    "mtime": 1795932296.292647,
+    "seen": 1796107511.9812288,
+    "ast_hash": "c1e2b631ed0772817eb2e4d3bc033bd4",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795862350.4512012,
+    "seen": 1796107511.9812295,
+    "ast_hash": "9c9a7887cf70042044f3a795a8807c0a",
+    "semantic_hash": ""
+  },
+  "frontend/index.html": {
+    "mtime": 1796133095.4096591,
+    "seen": 1796133683.1747706,
+    "ast_hash": "d73e864202cfd4ea709559a27cf62186",
+    "semantic_hash": ""
+  },
+  "ml-service/app/static/index.html": {
+    "mtime": 1796015908.095642,
+    "seen": 1796107511.9812312,
+    "ast_hash": "01c4cac488e556badba9a3ee0586c28c",
+    "semantic_hash": ""
+  },
+  "ml-service/requirements.txt": {
+    "mtime": 1796012980.4740167,
+    "seen": 1796107511.9812322,
+    "ast_hash": "86d68fde8acff08d27cb2bf48ad4e71d",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/BoxF1_curve.png": {
+    "mtime": 1795943405.162026,
+    "seen": 1796107511.9812331,
+    "ast_hash": "4f603db1f87929f2caba93bebd9ec99b",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/BoxPR_curve.png": {
+    "mtime": 1795943405.030609,
+    "seen": 1796107511.9812338,
+    "ast_hash": "d00391ff7bd28a47c4caae78467c342c",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/BoxP_curve.png": {
+    "mtime": 1795943405.2951105,
+    "seen": 1796107511.9812348,
+    "ast_hash": "101ac93b88da41c849515b4f921d5705",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/BoxR_curve.png": {
+    "mtime": 1795943405.4222987,
+    "seen": 1796107511.9812357,
+    "ast_hash": "ab13f6ce2183cce781a45bcdd2f53eb2",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/confusion_matrix.png": {
+    "mtime": 1795943405.835748,
+    "seen": 1796107511.9812372,
+    "ast_hash": "befe4c417fdd04553a62bdd60ffcfb12",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/confusion_matrix_normalized.png": {
+    "mtime": 1795943405.6332653,
+    "seen": 1796107511.9812388,
+    "ast_hash": "46c0610a06e56c5b51edb8b3d19448d8",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/labels.jpg": {
+    "mtime": 1795932324.4872248,
+    "seen": 1796107511.98124,
+    "ast_hash": "937652c50c1311b7c82e0ce0c263bd6c",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/results.png": {
+    "mtime": 1795943406.3468993,
+    "seen": 1796107511.9812417,
+    "ast_hash": "b4212ee7b938227eebfda6780d657d5e",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch0.jpg": {
+    "mtime": 1795932326.23686,
+    "seen": 1796107511.9812431,
+    "ast_hash": "b233a2ac82f30e7c09664f6f66c2f9b4",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch1.jpg": {
+    "mtime": 1795932326.7036269,
+    "seen": 1796107511.9812446,
+    "ast_hash": "70c3e2082fd18300edf5d4aeade560fe",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch2.jpg": {
+    "mtime": 1795932327.1456132,
+    "seen": 1796107511.9812462,
+    "ast_hash": "8f2489e150721a41af4599a02ff8b5ba",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch30870.jpg": {
+    "mtime": 1795942436.434638,
+    "seen": 1796107511.9812477,
+    "ast_hash": "a6195dc17bdf3ad4894ae461e4791f0d",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch30871.jpg": {
+    "mtime": 1795942436.7753475,
+    "seen": 1796107511.9812498,
+    "ast_hash": "6c75d2efd898368f16796b2546443af4",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/train_batch30872.jpg": {
+    "mtime": 1795942437.1122446,
+    "seen": 1796107511.9812508,
+    "ast_hash": "6328f1bb9b575d07a0275aa091db1c37",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch0_labels.jpg": {
+    "mtime": 1795943400.0925248,
+    "seen": 1796107511.9812515,
+    "ast_hash": "45ea80bfb4fa19b3b031da0185f1615a",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch0_pred.jpg": {
+    "mtime": 1795943400.1000395,
+    "seen": 1796107511.9812527,
+    "ast_hash": "c1bb4155e012db5d0af5c3523239d3c5",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch1_labels.jpg": {
+    "mtime": 1795943400.4473674,
+    "seen": 1796107511.9812534,
+    "ast_hash": "ae583c389f13a4034c36d36cc4ae6391",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch1_pred.jpg": {
+    "mtime": 1795943400.4267247,
+    "seen": 1796107511.981254,
+    "ast_hash": "69b822c2028b6782df4c3d86e8dd93f9",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch2_labels.jpg": {
+    "mtime": 1795943400.7084537,
+    "seen": 1796107511.9812548,
+    "ast_hash": "9180cd34e3f38dcdcd83f51db720593c",
+    "semantic_hash": ""
+  },
+  "ml-service/models/accident_test/val_batch2_pred.jpg": {
+    "mtime": 1795943400.7074523,
+    "seen": 1796107511.981256,
+    "ast_hash": "d0dbd544e8ee6d843debe7580a869cc1",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/BoxF1_curve.png": {
+    "mtime": 1795841364.664529,
+    "seen": 1796107511.9812567,
+    "ast_hash": "53f1e4de05ded5791d3a87b3694b597f",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/BoxPR_curve.png": {
+    "mtime": 1795841364.5054727,
+    "seen": 1796107511.9812574,
+    "ast_hash": "39ec5df9e9a1e60f46afeda715ef1f50",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/BoxP_curve.png": {
+    "mtime": 1795841364.8203542,
+    "seen": 1796107511.9812582,
+    "ast_hash": "ed96a003b465de8e80ebcd565ca9e06f",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/BoxR_curve.png": {
+    "mtime": 1795841364.9795046,
+    "seen": 1796107511.9812593,
+    "ast_hash": "06c0d5b6609a087c0d5954a1a1f4f075",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/confusion_matrix.png": {
+    "mtime": 1795841365.5255623,
+    "seen": 1796107511.98126,
+    "ast_hash": "f6a3fd09004b041470c42b5f0c4f9430",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/confusion_matrix_normalized.png": {
+    "mtime": 1795841365.261984,
+    "seen": 1796107511.9812608,
+    "ast_hash": "c2d73d3baf05f83bddabcbb7d2268f34",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/labels.jpg": {
+    "mtime": 1795838551.5425124,
+    "seen": 1796107511.9812617,
+    "ast_hash": "b9f14ad639cf5d38dc1f4801c28417a1",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/results.png": {
+    "mtime": 1795841366.0372486,
+    "seen": 1796107511.9812624,
+    "ast_hash": "42e4bacb80a8afe78ddd7a173b1a47b6",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch0.jpg": {
+    "mtime": 1795838553.1098855,
+    "seen": 1796107511.9812632,
+    "ast_hash": "13f4821a6384124ab4c0c891daaa4275",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch1.jpg": {
+    "mtime": 1795838553.3986912,
+    "seen": 1796107511.9812639,
+    "ast_hash": "a23192d971cc2571dd55eaa4ee7f9d62",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch10140.jpg": {
+    "mtime": 1795840853.3444712,
+    "seen": 1796107511.9812648,
+    "ast_hash": "afccfcb92a8adf4fe6123b87fc165f95",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch10141.jpg": {
+    "mtime": 1795840853.593472,
+    "seen": 1796107511.9812655,
+    "ast_hash": "76ed0f3312d7ff1af086b77718f47fca",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch10142.jpg": {
+    "mtime": 1795840853.8393524,
+    "seen": 1796107511.9812665,
+    "ast_hash": "69cf6d39347321c7f4ec3c1974bdff17",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/train_batch2.jpg": {
+    "mtime": 1795838553.677172,
+    "seen": 1796107511.9812672,
+    "ast_hash": "0b6ccf546ed600a06f11961532cabc99",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch0_labels.jpg": {
+    "mtime": 1795841361.6439128,
+    "seen": 1796107511.9812682,
+    "ast_hash": "f946f9c3c111c31da0def6ad999339a9",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch0_pred.jpg": {
+    "mtime": 1795841361.6549122,
+    "seen": 1796107511.981269,
+    "ast_hash": "86e725ffdbc332de35bb55f80299cad2",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch1_labels.jpg": {
+    "mtime": 1795841361.8261304,
+    "seen": 1796107511.9812698,
+    "ast_hash": "8df1022c0b86d596ee54e0df83adb153",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch1_pred.jpg": {
+    "mtime": 1795841361.8349907,
+    "seen": 1796107511.9812706,
+    "ast_hash": "4f2e49085142456737328570a087ce48",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch2_labels.jpg": {
+    "mtime": 1795841362.0262249,
+    "seen": 1796107511.9812715,
+    "ast_hash": "f86ab4703b71f123b891dad9e0a957b0",
+    "semantic_hash": ""
+  },
+  "ml-service/models/vehicle_yolo/val_batch2_pred.jpg": {
+    "mtime": 1795841362.0345142,
+    "seen": 1796107511.9812722,
+    "ast_hash": "78d3438acc8a5aa42c982b67552581f5",
+    "semantic_hash": ""
+  },
+  "ml-service/training/reports/congestion_test.png": {
+    "mtime": 1795862679.994114,
+    "seen": 1796107511.9812737,
+    "ast_hash": "3a8d7b22068bd9bd6943dde81dc0ddc0",
+    "semantic_hash": ""
+  },
+  "ml-service/training/reports/whatif.png": {
+    "mtime": 1795929721.147799,
+    "seen": 1796107511.9812746,
+    "ast_hash": "4b59afba99bf08cb98facee09dbc2a2b",
+    "semantic_hash": ""
+  },
+  "ml-service/tests/test_app.py": {
+    "mtime": 1796132340.3732908,
+    "seen": 1796132365.7453108,
+    "ast_hash": "ee1d1cd4d0e9043e2fdee7f843cf3adc",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/CityMap.jsx": {
+    "mtime": 1796133194.8463812,
+    "seen": 1796133683.1678853,
+    "ast_hash": "279b5c178b5ba7fcdb2aa08ac834deaa",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/ControlRoomSidebar.jsx": {
+    "mtime": 1796133248.013202,
+    "seen": 1796133683.1678865,
+    "ast_hash": "961d24cfc0cac5576b067055b343edb9",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/DriverSidebar.jsx": {
+    "mtime": 1796133246.7089598,
+    "seen": 1796133683.1678877,
+    "ast_hash": "494c30993924cd501485b7ceddccac49",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/TopBar.jsx": {
+    "mtime": 1796133191.6355016,
+    "seen": 1796133683.168373,
+    "ast_hash": "53380897120ca34e0e9f864aba5861e9",
+    "semantic_hash": ""
+  },
+  "frontend/src/engine/routeRiskEngine.js": {
+    "mtime": 1796133163.9996176,
+    "seen": 1796133683.1683743,
+    "ast_hash": "25ba442f355bd3285e5d9ce1fa31040d",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/geoRoutingApi.js": {
+    "mtime": 1796133132.7287931,
+    "seen": 1796133683.168588,
+    "ast_hash": "0f12eea9cc82c4ce069585eed396c195",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/trafficDetector.js": {
+    "mtime": 1796133162.8412733,
+    "seen": 1796133683.1685894,
+    "ast_hash": "0e22db93967302db7c9bb886e0712d6a",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/weatherApi.js": {
+    "mtime": 1796133130.6674788,
+    "seen": 1796133683.1685905,
+    "ast_hash": "443c979afcc0d58cb204bf02e0e1e743",
+    "semantic_hash": ""
+  },
+  "frontend/package-lock.json": {
+    "mtime": 1796144572.440203,
+    "seen": 1796144690.6412683,
+    "ast_hash": "95a366b938a3dbfff213060a33a39a67",
+    "semantic_hash": ""
+  }
+}
